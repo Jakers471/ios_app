@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Patterns</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.7;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        /* Binary background texture */
+        .binary-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            font-size: 10px;
+            line-height: 1.2;
+            overflow: hidden;
+            z-index: -1;
+            word-break: break-all;
+            color: #000;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        .dots {
+            font-size: 32px;
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            opacity: 0.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 48px;
+            border: 1px solid #000;
+            text-decoration: none;
+            color: #000;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .binary-divider {
+            text-align: center;
+            margin: 60px 0;
+            font-size: 12px;
+            letter-spacing: 4px;
+            opacity: 0.2;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 1px;
+            background: #000;
+            margin: 40px 0;
+            opacity: 0.2;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .emphasis {
+            opacity: 1;
+            font-weight: 500;
+        }
+
+        .small {
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* The tap demo */
+        .tap-demo {
+            text-align: left;
+            margin: 40px 0;
+            padding: 40px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .tap-demo-line {
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .tap-demo-line.dim {
+            opacity: 0.3;
+        }
+
+        /* Comparison */
+        .comparison {
+            margin: 40px 0;
+        }
+
+        .comparison-old {
+            opacity: 0.4;
+            text-decoration: line-through;
+            margin-bottom: 20px;
+        }
+
+        .comparison-new {
+            font-weight: 500;
+        }
+
+        /* Objection cards */
+        .objection {
+            margin: 60px 0;
+        }
+
+        .objection-question {
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .objection-answer {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .objection-detail {
+            font-size: 15px;
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 40px 0;
+        }
+
+        .timeline-item {
+            margin: 40px 0;
+            padding-left: 30px;
+            border-left: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .timeline-label {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content {
+            font-size: 15px;
+        }
+
+        .timeline-content li {
+            margin: 8px 0;
+            list-style: none;
+        }
+
+        .timeline-content li::before {
+            content: ">";
+            margin-right: 10px;
+            opacity: 0.3;
+        }
+
+        /* Tech section */
+        .tech-box {
+            background: #fafafa;
+            padding: 40px;
+            margin: 40px 0;
+            font-size: 14px;
+        }
+
+        .tech-box code {
+            display: block;
+            margin: 10px 0;
+            font-family: inherit;
+        }
+
+        .tech-box .comment {
+            opacity: 0.5;
+        }
+
+        /* Watch mockup */
+        .watch-demo {
+            width: 200px;
+            height: 240px;
+            border: 2px solid #000;
+            border-radius: 40px;
+            margin: 40px auto;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .watch-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .watch-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(0,0,0,0.1);
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watch-bar-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 70%;
+            background: #000;
+            animation: shrink 2s ease-in-out infinite;
+        }
+
+        @keyframes shrink {
+            0% { width: 100%; }
+            100% { width: 0%; }
+        }
+
+        .watch-count {
+            font-size: 48px;
+            font-weight: 300;
+        }
+
+        .watch-dots {
+            font-size: 16px;
+            letter-spacing: 4px;
+            margin-top: 10px;
+        }
+
+        /* Presets */
+        .preset {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .preset:last-child {
+            border-bottom: none;
+        }
+
+        .preset-dots {
+            width: 80px;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .preset-name {
+            width: 120px;
+            font-weight: 500;
+        }
+
+        .preset-desc {
+            flex: 1;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0.5;
+            font-size: 12px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .final-cta .sub {
+            opacity: 0.5;
+            margin-bottom: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            section {
+                padding: 60px 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+                letter-spacing: 4px;
+            }
+
+            .tagline {
+                font-size: 16px;
+            }
+
+            .objection-answer {
+                font-size: 20px;
+            }
+
+            .tap-demo {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Binary background texture -->
+    <div class="binary-texture" aria-hidden="true">
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+        01101001 01101110 01110011 01101001 01100111 01101000 01110100
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="dots">● ● ● ○</div>
+        <h1>Human Patterns</h1>
+        <p class="tagline">4 taps. Multi-dimensional.</p>
+        <a href="#problem" class="cta-button">Learn More</a>
+
+        <div class="binary-divider">
+            0 ─ 1 ─ 1 ─ 0 ─ 1 ─ 0 ─ 0 ─ 1
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section id="problem">
+        <h2>You don't track your life<br>because tracking is slow.</h2>
+
+        <div class="section-divider"></div>
+
+        <p>By the time you log how you feel, you feel different.</p>
+        <p>The app ruined the signal.</p>
+
+        <div class="comparison">
+            <p class="comparison-old">Open → Navigate → Read → Select → Confirm → Repeat</p>
+            <p class="comparison-new">30 seconds. 10 taps. Mood contaminated.</p>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section>
+        <div class="tap-demo">
+            <div class="tap-demo-line">tap tap tap</div>
+            <div class="tap-demo-line dim">...</div>
+            <div class="tap-demo-line">tap tap</div>
+            <div class="tap-demo-line dim">...</div>
+            <div class="tap-demo-line">done.</div>
+        </div>
+
+        <p class="emphasis">5 seconds.</p>
+        <p>No reading. No thinking. Just tapping.</p>
+
+        <div class="section-divider"></div>
+
+        <p class="small">The number of taps = the value.<br>A pause = next field.</p>
+    </section>
+
+    <!-- Watch Demo -->
+    <section>
+        <div class="watch-demo">
+            <div class="watch-label">ENERGY</div>
+            <div class="watch-bar">
+                <div class="watch-bar-fill"></div>
+            </div>
+            <div class="watch-count">3</div>
+            <div class="watch-dots">● ● ● ○</div>
+        </div>
+
+        <p style="text-align: center;" class="small">
+            Tap. Count goes up.<br>
+            Pause. Value locks in.<br>
+            Next field appears.
+        </p>
+    </section>
+
+    <!-- Objections -->
+    <section>
+        <div class="objection">
+            <p class="objection-question">"I don't know if I'll use this."</p>
+            <p class="objection-answer">You probably said that about every tracker.</p>
+            <p class="objection-detail">
+                And you were right. They were slow.<br><br>
+                This is different. It's on your wrist. One tap to open.
+                4 taps to log. Done before you reconsider.<br><br>
+                You'll use it because it's easier than deciding not to.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="objection">
+            <p class="objection-question">"I don't know how I feel."</p>
+            <p class="objection-answer">Good.</p>
+            <p class="objection-detail">
+                Most people don't. That's the point.<br><br>
+                Don't think. Just tap.<br>
+                1 = low. 3 = high.<br>
+                Your gut knows. Let it answer.<br><br>
+                After a few weeks, you'll see patterns you didn't know existed.
+                The data will teach you how you feel.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="objection">
+            <p class="objection-question">"What am I even tracking?"</p>
+            <p class="objection-answer">Whatever you want.</p>
+            <p class="objection-detail">
+                Default: Energy, Mood, Stress, Focus.<br>
+                4 dimensions in 4 seconds.<br><br>
+                Or configure your own.
+            </p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="preset">
+            <span class="preset-dots">● ● ● ○</span>
+            <span class="preset-name">Mental</span>
+            <span class="preset-desc">Energy, Mood, Stress, Focus</span>
+        </div>
+        <div class="preset">
+            <span class="preset-dots">● ● ○ ○</span>
+            <span class="preset-name">Physical</span>
+            <span class="preset-desc">Energy, Pain, Sleep, Exercise</span>
+        </div>
+        <div class="preset">
+            <span class="preset-dots">● ● ● ●</span>
+            <span class="preset-name">Everything</span>
+            <span class="preset-desc">8 dimensions, still fast</span>
+        </div>
+        <div class="preset">
+            <span class="preset-dots">○ ○ ○ ○</span>
+            <span class="preset-name">Custom</span>
+            <span class="preset-desc">Build your own</span>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section>
+        <h2>What you'll discover</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-label">After 2 weeks</div>
+                <ul class="timeline-content">
+                    <li>Your actual energy curve</li>
+                    <li>Whether Monday dread is real for you</li>
+                    <li>Patterns you didn't know you had</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-label">After 2 months</div>
+                <ul class="timeline-content">
+                    <li>Weekly rhythms crystallize</li>
+                    <li>Correlations emerge</li>
+                    <li>You see yourself as data</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-label">After 1 year</div>
+                <ul class="timeline-content">
+                    <li>Seasonal patterns visible</li>
+                    <li>Your personal operating manual</li>
+                    <li>A record of being human</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech -->
+    <section>
+        <h2>Under the hood</h2>
+
+        <div class="tech-box">
+            <code class="comment">// 4 fields × 2 bits = 1 byte</code>
+            <code><br></code>
+            <code>Energy=3, Mood=2, Stress=1, Focus=3</code>
+            <code>&nbsp;&nbsp;&nbsp;&nbsp;11&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;11</code>
+            <code><br></code>
+            <code>= 11100111 = 0xE7 = 231</code>
+            <code><br></code>
+            <code class="comment">// Your entire state: one number.</code>
+        </div>
+
+        <p class="small">
+            A year of 3x daily logs: 5 kilobytes.<br>
+            A lifetime of data: smaller than one photo.
+        </p>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>Don't overthink it.</h2>
+        <p class="sub">That's not the goal here.</p>
+
+        <div class="dots">● ● ● ○</div>
+
+        <a href="#" class="cta-button">Download</a>
+
+        <p style="margin-top: 40px;" class="small">4 taps. Multi-dimensional.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>01101001 01101110 01110011 01101001 01100111 01101000 01110100</p>
+        <p style="margin-top: 10px;">insight</p>
+    </footer>
+
+</body>
+</html>
